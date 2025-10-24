@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>🛒 Lista de Compras Interativa</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f0f9ff, #cbebff);
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #0078d4;
+      margin-bottom: 5px;
+    }
+
+    p {
+      margin: 0 0 15px 0;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-right: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background-color: #0078d4;
+      color: white;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background-color: #005a9e;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 20px;
+      width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    li {
+      background-color: white;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .vazia {
+      color: gray;
+      margin-top: 15px;
+    }
+
+    /* Área de comando em destaque */
+    #comando, #codigo {
+      background: #1e1e1e;
+      color: #0f0;
+      padding: 15px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 600px;
+      margin: 25px auto;
+      text-align: left;
+      font-family: "Courier New", monospace;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    #comando strong, #codigo strong {
+      color: #4fc3f7;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>🛒 Lista de Compras do Supermercado</h1>
+  <p>Adicione, remova ou limpe os itens e veja o comando e o código atual!</p>
+
+  <input type="text" id="item" placeholder="Ex: Arroz, Feijão, Leite...">
+  <button onclick="adicionar()">Adicionar</button>
+  <button onclick="removerUltimo()">Remover Último</button>
+  <button onclick="limpar()">Limpar Lista</button>
+
+  <ul id="lista"></ul>
+  <p id="status" class="vazia">Sua lista está vazia 💤</p>
+
+  <div id="comando">
+    <strong>Comando executado:</strong><br>let lista = []
+  </div>
+
+  <div id="codigo">
+    <strong>Estado atual da lista:</strong><br>let lista = []
+  </div>
+
+  <script>
+    let lista = [];
+
+    function atualizar() {
+      const ul = document.getElementById('lista');
+      const status = document.getElementById('status');
+      const codigo = document.getElementById('codigo');
+      ul.innerHTML = '';
+
+      if (lista.length === 0) {
+        status.textContent = 'Sua lista está vazia 💤';
+        codigo.innerHTML = '<strong>Estado atual da lista:</strong><br>let lista = []';
+        return;
+      }
+
+      status.textContent = `Itens na lista: ${lista.length}`;
+      lista.forEach((item) => {
+        ul.innerHTML += `<li>${item}</li>`;
+      });
+
+      // Atualiza visualização do array em formato de código
+      const conteudo = lista.map(i => `"${i}"`).join(', ');
+      codigo.innerHTML = `<strong>Estado atual da lista:</strong><br>let lista = [${conteudo}]`;
+    }
+
+    function mostrarComando(texto) {
+      const div = document.getElementById('comando');
+      div.innerHTML = `<strong>Comando executado:</strong><br>${texto}`;
+    }
+
+    function adicionar() {
+      const input = document.getElementById('item');
+      const valor = input.value.trim();
+
+      if (valor === '') {
+        alert('Digite um item para adicionar!');
+        return;
+      }
+
+      lista.push(valor);
+      mostrarComando(`lista.push("${valor}")`);
+      input.value = '';
+      atualizar();
+    }
+
+    function removerUltimo() {
+      if (lista.length === 0) {
+        alert('A lista já está vazia!');
+        mostrarComando('let lista = []');
+        return;
+      }
+
+      const removido = lista.pop();
+      mostrarComando(`lista.pop() // remove "${removido}"`);
+      atualizar();
+    }
+
+    function limpar() {
+      if (lista.length === 0) {
+        alert('A lista já está vazia!');
+        mostrarComando('let lista = []');
+        return;
+      }
+
+      if (confirm('Deseja realmente limpar toda a lista?')) {
+        lista = [];
+        mostrarComando('lista = [] // limpa todos os itens da lista');
+        atualizar();
+      }
+    }
+
+    atualizar();
+  </script>
+</body>
+</html>
